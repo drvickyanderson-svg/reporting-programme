@@ -383,7 +383,7 @@
     <div class="grid">
 
       <div class="card pupil">
-        <div class="preview" style="--pv-scale:0.333;">
+        <div class="preview" >
           <span class="doc-type">Poster · A3</span>
           <iframe src="anti-racism-poster.html" title="Racism isn't someone else's problem poster preview" tabindex="-1"></iframe>
         </div>
@@ -398,7 +398,7 @@
       </div>
 
       <div class="card pupil">
-        <div class="preview" style="--pv-scale:0.333;">
+        <div class="preview" >
           <span class="doc-type">Poster · A3</span>
           <iframe src="anti-homophobia-poster.html" title="Silence protects no one poster preview" tabindex="-1"></iframe>
         </div>
@@ -413,7 +413,7 @@
       </div>
 
       <div class="card pupil">
-        <div class="preview" style="--pv-scale:0.333;">
+        <div class="preview" >
           <span class="doc-type">Poster · A3</span>
           <iframe src="impact-not-intent-poster.html" title="It doesn't have to be meant to hurt poster preview" tabindex="-1"></iframe>
         </div>
@@ -439,7 +439,7 @@
     <div class="grid">
 
       <div class="card staff">
-        <div class="preview" style="--pv-scale:0.333; background:#FDFBF6;">
+        <div class="preview" style="background:#FDFBF6;">
           <span class="doc-type">Reference · A3</span>
           <iframe src="staff-response-protocol.html" title="Incident response protocol preview" tabindex="-1"></iframe>
         </div>
@@ -454,7 +454,7 @@
       </div>
 
       <div class="card staff">
-        <div class="preview" style="--pv-scale:0.333; background:#FDFBF6;">
+        <div class="preview" style="background:#FDFBF6;">
           <span class="doc-type">Reference · A3</span>
           <iframe src="addendum-reclaimed-language.html" title="Racialised language addendum preview" tabindex="-1"></iframe>
         </div>
@@ -520,7 +520,7 @@
 
     <div class="grid">
       <div class="card survey">
-        <div class="preview" style="--pv-scale:0.333; background:#FDFBF6;">
+        <div class="preview" style="background:#FDFBF6;">
           <span class="doc-type">Live preview</span>
           <iframe src="pupil-survey.html" title="Pupil survey live preview" tabindex="-1"></iframe>
         </div>
@@ -552,6 +552,21 @@
       <div class="printnote">Each document is sized for A3 (297×420mm) — open the file and print directly, or scale down for A4 handouts.</div>
     </div>
   </div>
-
+  <script>
+    // Keep each live-preview thumbnail scaled to exactly fill its box,
+    // regardless of how wide the grid column ends up on a given screen —
+    // fixes the gap that shows up when a fixed guessed scale doesn't match
+    // the actual rendered width.
+    function fitPreviews(){
+      document.querySelectorAll('.preview').forEach(function(box){
+        var scale = box.clientWidth / 900;
+        box.style.setProperty('--pv-scale', scale);
+      });
+    }
+    window.addEventListener('load', fitPreviews);
+    window.addEventListener('resize', fitPreviews);
+    // Grid can reflow slightly after webfonts finish loading; re-check shortly after load.
+    setTimeout(fitPreviews, 300);
+  </script>
 </body>
 </html>
