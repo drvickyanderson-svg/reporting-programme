@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Incident Response Protocol — Staff Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #141B33;
+    --navy-deep: #0D1226;
+    --gold: #F5B942;
+    --coral: #EF476F;
+    --cream: #F7F3E9;
+    --muted: #8891B0;
+    --paper: #FDFBF6;
+    --ink: #1B2138;
+    --line: #DDD8C8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:#3a3f4d; font-family:'Inter',sans-serif;}
+  .stage{ display:flex; justify-content:center; padding:32px 16px; }
+  .sheet{
+    width: 900px;
+    min-height: 1273px;
+    background: var(--paper);
+    color: var(--ink);
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* header band, matches poster system */
+  .band{
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 22px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom: 3px solid var(--gold);
+  }
+  .band .tag{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform:uppercase;
+  }
+  .band .tag2{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .hero{
+    padding: 34px 48px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size: 38px;
+    line-height: 1.02;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .hero h1 .hi{ color: var(--coral); }
+  .hero p{
+    margin-top: 12px;
+    max-width: 700px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #4A506B;
+    font-weight: 500;
+  }
+  .hero .principle{
+    margin-top: 16px;
+    display:inline-block;
+    font-family:'Space Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+    background: rgba(20,27,51,0.06);
+    border-left: 3px solid var(--navy);
+    padding: 8px 14px;
+    color: var(--navy);
+  }
+
+  .timeline{
+    padding: 26px 48px 10px;
+    flex: 1;
+  }
+
+  .stage-block{ margin-bottom: 22px; }
+  .stage-head{
+    display:flex; align-items:baseline; gap: 12px;
+    margin-bottom: 10px;
+  }
+  .stage-head .badge{
+    font-family:'Anton', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    color: var(--paper);
+    background: var(--navy);
+    padding: 5px 12px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .stage-block.now .stage-head .badge{ background: var(--coral); }
+  .stage-block.day .stage-head .badge{ background: var(--navy); }
+  .stage-block.loop .stage-head .badge{ background: var(--gold); color: var(--navy-deep); }
+  .stage-head .stage-title{
+    font-family:'Anton', sans-serif;
+    font-size: 19px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--navy);
+  }
+  .stage-head .stage-time{
+    margin-left: auto;
+    font-family:'Space Mono', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .steps{ list-style: none; }
+  .steps li{
+    display:flex;
+    gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .steps li:last-child{ border-bottom: none; }
+  .steps li .n{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    color: var(--coral);
+    min-width: 18px;
+  }
+  .stage-block.loop .steps li .n{ color: var(--gold); }
+  .stage-block.day .steps li .n{ color: var(--navy); }
+  .steps li b{ color: var(--navy); }
+
+  .split{
+    display:flex; gap: 22px;
+    margin: 4px 48px 0;
+  }
+  .card{
+    flex:1;
+    border-radius: 4px;
+    padding: 16px 18px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .card.avoid{
+    background: rgba(239,71,111,0.07);
+    border: 1.5px solid var(--coral);
+  }
+  .card.do{
+    background: rgba(20,27,51,0.05);
+    border: 1.5px solid var(--navy);
+  }
+  .card .card-title{
+    font-family:'Space Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card.avoid .card-title{ color: var(--coral); }
+  .card.do .card-title{ color: var(--navy); }
+  .card ul{ padding-left: 16px; }
+  .card li{ margin-bottom: 5px; }
+
+  .note-strip{
+    margin: 22px 48px 0;
+    background: rgba(245,185,66,0.12);
+    border: 1.5px solid var(--gold);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--navy);
+  }
+  .note-strip b{ color: var(--navy-deep); }
+
+  .footer{
+    margin-top: auto;
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 20px 48px 24px;
+    border-top: 3px solid var(--coral);
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:flex-end; gap: 24px;
+  }
+  .footer .line1{
+    font-family:'Anton', sans-serif;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .footer .line2{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .footer .fillbox{
+    border: 2px dashed var(--muted);
+    border-radius: 4px;
+    padding: 10px 16px;
+    min-width: 240px;
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer .fillbox .k{ color: var(--gold); }
+
+  @media print{
+    html,body{ background: white; }
+    .stage{ padding:0; }
+    .sheet{ box-shadow:none; width:297mm; min-height:420mm; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sheet">
+
+    <div class="band">
+      <div class="tag">Staff Reference — Incident Response Protocol</div>
+      <div class="tag2">Pairs with the pupil reporting posters · Pin in staffroom / tutor base</div>
+    </div>
+
+    <div class="hero">
+      <h1>What you do <span class="hi">next</span> is the policy.</h1>
+      <p>Pupils decide whether to report again based on what happens the first time. This isn't a disciplinary flowchart — it's the minimum every member of staff commits to, every time, regardless of which member of staff receives the report.</p>
+      <div class="principle">Evidence basis: prompt, visible staff response has a measurable effect on reducing repeat incidents — and inconsistent or dismissive first responses are the single biggest reason pupils stop reporting.</div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="stage-block now">
+        <div class="stage-head">
+          <span class="badge">Now</span>
+          <span class="stage-title">In the moment a pupil tells you</span>
+          <span class="stage-time">First 5 minutes</span>
+        </div>
+        <ul class="steps">
+          <li><span class="n">1</span><div><b>Stop and listen fully</b> before responding. Don't diagnose, correct, or minimise while they're still talking.</div></li>
+          <li><span class="n">2</span><div><b>Believe them as the starting point.</b> "Perceived as racist/homophobic by the pupil or any witness" is enough to act on — you are not deciding guilt, you are logging a report.</div></li>
+          <li><span class="n">3</span><div><b>Thank them for telling you</b> — explicitly. Reporting on behalf of a friend counts the same as reporting for yourself; treat it identically.</div></li>
+          <li><span class="n">4</span><div><b>Ask what they need right now</b> (safety, space, someone to sit with) before asking for a full account. Immediate wellbeing comes before the write-up.</div></li>
+          <li><span class="n">5</span><div><b>Protect identity by default.</b> Don't say the reporting pupil's name aloud to anyone else, especially where the incident concerns sexuality or gender identity — outing risk is a primary reason pupils don't report.</div></li>
+          <li><span class="n">6</span><div><b>Tell them exactly what happens next</b> and when they'll hear from you again. A vague "I'll deal with it" reads as the report going nowhere.</div></li>
+        </ul>
+      </div>
+
+      <div class="stage-block day">
+        <div class="stage-head">
+          <span class="badge">Within 48h</span>
+          <span class="stage-title">Logging, escalation, follow-up</span>
+          <span class="stage-time">Same day → 2 days</span>
+        </div>
+        <ul class="steps">
+          <li><span class="n">1</span><div><b>Log it the same day</b>, using the school's incident record — even if it feels minor, ambiguous, or "just banter." Patterns are only visible if every instance is recorded.</div></li>
+          <li><span class="n">2</span><div><b>Escalate to the named lead</b> (DSL / Equalities Coordinator / pastoral head) rather than resolving informally and letting it go unrecorded.</div></li>
+          <li><span class="n">3</span><div><b>Address it with proportion, not just punishment.</b> Consequences alone, without any attempt to understand or repair, tend to push the behaviour underground rather than change it.</div></li>
+          <li><span class="n">4</span><div><b>Support the target pupil directly</b> — check in again after 24–48h, not just at the point of first report.</div></li>
+          <li><span class="n">5</span><div><b>Close the loop with the reporting pupil</b> by the time you promised, even if the update is only "we're still looking into it." Silence is what erodes trust fastest.</div></li>
+        </ul>
+      </div>
+
+      <div class="stage-block loop">
+        <div class="stage-head">
+          <span class="badge">Ongoing</span>
+          <span class="stage-title">Keeping the system trustworthy</span>
+          <span class="stage-time">Termly</span>
+        </div>
+        <ul class="steps">
+          <li><span class="n">1</span><div><b>Review logged incidents termly</b> for pattern, location, and year group — and let pupils know, in general terms, that this happens.</div></li>
+          <li><span class="n">2</span><div><b>Feed outcomes back to the pupil body</b> without naming individuals — e.g. "X reports this term, here's what changed." Visible follow-through is what sustains reporting long-term.</div></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="split">
+      <div class="card avoid">
+        <div class="card-title">Avoid</div>
+        <ul>
+          <li>Questioning whether it "really" counts as racist/homophobic before logging it</li>
+          <li>Making the pupil justify or over-explain to be taken seriously</li>
+          <li>Discussing the reporting pupil's identity where others can overhear</li>
+          <li>Pure "zero tolerance, no discussion" responses — they suppress rather than resolve</li>
+          <li>Leaving the pupil to find out what happened secondhand, or not at all</li>
+        </ul>
+      </div>
+      <div class="card do">
+        <div class="card-title">Hold the line on</div>
+        <ul>
+          <li>Same response standard whether the report names a pupil, a staff member, or is anonymous</li>
+          <li>Same standard for a "joke," a slur, and a pattern of exclusion</li>
+          <li>Logging every instance, not only the ones that feel serious enough</li>
+          <li>A named adult the pupil can go back to if the first response felt inadequate</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-strip">
+      <b>If you're unsure how to handle a specific incident</b> — sensitivity, severity, or wording — escalate to the named lead rather than deciding alone. Uncertainty is a reason to ask, not a reason to under-respond.
+    </div>
+
+    <div class="footer">
+      <div class="footer-grid">
+        <div>
+          <div class="line1">Consistency is what makes reporting worth it.</div>
+          <div class="line2">Every report logged. Every pupil followed up. No exceptions.</div>
+        </div>
+        <div class="fillbox">
+          <div><span class="k">ESCALATE TO:</span> ______________________</div>
+          <div><span class="k">LOG VIA:</span> ______________________</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

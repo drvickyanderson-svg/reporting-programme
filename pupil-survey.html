@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pupil Survey — Racism, Homophobia &amp; Discrimination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #141B33;
+    --navy-deep: #0D1226;
+    --gold: #F5B942;
+    --coral: #EF476F;
+    --cream: #F7F3E9;
+    --muted: #8891B0;
+    --paper: #FDFBF6;
+    --ink: #1B2138;
+    --line: #DDD8C8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:#3a3f4d; font-family:'Inter',sans-serif;}
+  .stage{ display:flex; justify-content:center; padding:32px 16px; }
+  .sheet{
+    width: 900px;
+    max-width: 100%;
+    min-height: 1273px;
+    background: var(--paper);
+    color: var(--ink);
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    display:flex;
+    flex-direction:column;
+  }
+
+  .band{
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 22px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom: 3px solid var(--gold);
+  }
+  .band .tag{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform:uppercase;
+  }
+  .band .tag2{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .band a{ color: var(--muted); text-decoration:none; }
+  .band a:hover{ color: var(--gold); }
+
+  .hero{
+    padding: 34px 48px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .hero h1 .hi{ color: var(--coral); }
+  .hero p{
+    margin-top: 12px;
+    max-width: 720px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #4A506B;
+    font-weight: 500;
+  }
+  .meta-row{
+    margin-top: 16px;
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .meta-chip{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    border: 1.5px solid var(--navy);
+    border-radius: 999px;
+    padding: 5px 12px;
+    color: var(--navy);
+  }
+
+  .framing{
+    margin: 22px 48px 0;
+    background: rgba(20,27,51,0.05);
+    border-left: 3px solid var(--navy);
+    border-radius: 4px;
+    padding: 16px 20px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    font-style: italic;
+    color: var(--navy);
+  }
+  .framing .lbl{
+    font-family:'Space Mono', monospace;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display:block;
+    margin-bottom: 8px;
+  }
+
+  .safeguard-note{
+    margin: 16px 48px 0;
+    background: rgba(239,71,111,0.08);
+    border: 1.5px solid var(--coral);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--navy);
+  }
+  .safeguard-note b{ color: var(--coral); }
+
+  form{ padding: 30px 48px 20px; flex:1; }
+
+  .qgroup{
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .qgroup:last-child{ border-bottom:none; }
+  .qgroup .qtext{
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .qgroup .qnote{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  .opts{ display:flex; gap:10px; flex-wrap:wrap; }
+  .opt{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    padding: 8px 13px;
+    cursor:pointer;
+    display:flex; align-items:center; gap:7px;
+    color: var(--ink);
+    background: #fff;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .opt:hover{ border-color: var(--navy); }
+  .opt input{ accent-color: var(--navy); }
+  .opt.has-checked{ border-color: var(--navy); background: rgba(20,27,51,0.05); font-weight:700; }
+
+  .scale-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .scale-row .opt{ min-width: 96px; justify-content:center; text-align:center; }
+
+  input[type="text"], select, textarea{
+    width:100%;
+    font-family:'Inter', sans-serif;
+    font-size: 13.5px;
+    padding: 9px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--ink);
+  }
+  textarea{ min-height: 70px; resize: vertical; }
+  select{ appearance:auto; }
+
+  .section-head{
+    display:flex; align-items:baseline; gap: 12px;
+    margin: 34px 0 20px;
+  }
+  .section-head:first-child{ margin-top:0; }
+  .section-head .badge{
+    font-family:'Anton', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--paper);
+    background: var(--navy);
+    padding: 5px 12px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .section-head.urgent .badge{ background: var(--coral); }
+  .section-head.optional .badge{ background: var(--gold); color: var(--navy-deep); }
+  .section-head h2{
+    font-family:'Anton', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--navy);
+  }
+  .section-head .desc{
+    margin-left:auto;
+    font-size: 12px;
+    color: var(--muted);
+    text-align:right;
+    max-width: 300px;
+  }
+
+  #q0-alert{
+    display:none;
+    margin: 14px 0 24px;
+    background: var(--coral);
+    color: var(--cream);
+    border-radius: 4px;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  #q0-alert.show{ display:block; }
+  #q0-alert b{ text-decoration: underline; }
+
+  .repeat-stem{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .submit-row{
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 2px solid var(--navy);
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 12px 20px;
+    border-radius: 4px;
+    border: none;
+    cursor:pointer;
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .btn:hover{ filter:brightness(1.1); }
+  .btn.secondary{
+    background: transparent;
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+  }
+  .submit-note{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height:1.5;
+    max-width: 420px;
+  }
+
+  #summary-box{
+    display:none;
+    margin: 22px 0 0;
+    background: var(--navy-deep);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  #summary-box.show{ display:block; }
+  #summary-box h3{
+    font-family:'Anton', sans-serif;
+    font-size: 15px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  #summary-box pre{
+    white-space: pre-wrap;
+    font-family:'Space Mono', monospace;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--cream);
+    max-height: 320px;
+    overflow-y:auto;
+  }
+  #summary-box .copy-btn{
+    margin-top: 12px;
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  .footer{
+    margin-top: auto;
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 20px 48px 24px;
+    border-top: 3px solid var(--coral);
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:flex-end; gap: 24px; flex-wrap:wrap;
+  }
+  .footer .line1{
+    font-family:'Anton', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .footer .line2{
+    font-family:'Space Mono', monospace;
+    font-size: 11.5px;
+    color: var(--gold);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  @media print{
+    html,body{ background: white; }
+    .stage{ padding:0; }
+    .sheet{ box-shadow:none; width:297mm; min-height:420mm; }
+    .band a{ display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sheet">
+
+    <div class="band">
+      <div class="tag">Pupil Voice — Reporting Culture — Safeguarding</div>
+      <div class="tag2"><a href="index.html">← Back to programme index</a></div>
+    </div>
+
+    <div class="hero">
+      <h1>Pupil survey on racism, <span class="hi">homophobia</span> &amp; discrimination</h1>
+      <p>This measures three things separately, because they need different fixes: how much of this pupils actually experience or witness, how much they trust the reporting system, and their overall sense of safety and belonging. A drop in reports is only good news if trust is holding — otherwise it's under-reporting, not less harm.</p>
+      <div class="meta-row">
+        <span class="meta-chip">Whole school · Y7–13</span>
+        <span class="meta-chip">Anonymous · coded by tutor group</span>
+        <span class="meta-chip">Core wording shown (Y9–13)</span>
+        <span class="meta-chip">~15–20 min</span>
+      </div>
+    </div>
+
+    <div class="framing">
+      <span class="lbl">Framing script — read aloud before pupils start</span>
+      "This survey asks about racist and homophobic/biphobic/transphobic behaviour — things you might have experienced, seen happen to someone else, or heard about. You don't put your name on it. We're asking so the school knows what's really happening and can act on it, not just what gets officially reported. If any question brings up something that's still going on or that you need help with right now, there's a box at the start where you can say so, and also at the end where you can leave your name if you'd like someone to talk to you — that part is completely optional. If answering this brings up anything difficult, you can stop at any point and speak to [named adult in room]."
+    </div>
+
+    <div class="safeguard-note">
+      <b>Safeguarding override:</b> this is a data-gathering tool, not a substitute for the reporting system. A "yes" to Question 0, or any open-text disclosure of ongoing harm, is pulled out and acted on immediately by the named lead — regardless of anonymity coding — following the same 5-minute and 48-hour standards as the Incident Response Protocol.
+    </div>
+
+    <form id="survey-form" onsubmit="return false;">
+
+      <div class="section-head urgent">
+        <span class="badge">Section 0</span>
+        <h2>Immediate check</h2>
+        <span class="desc">Catches anyone who needs support now, before anything else is asked.</span>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">Before we start: is there anything happening to you or someone you know right now that you need an adult to know about today, not just through this survey?</div>
+        <div class="opts" data-q="q0">
+          <label class="opt"><input type="radio" name="q0" value="Yes"> Yes</label>
+          <label class="opt"><input type="radio" name="q0" value="No"> No</label>
+          <label class="opt"><input type="radio" name="q0" value="Prefer not to say"> Prefer not to say</label>
+        </div>
+        <div id="q0-alert">
+          Please put your hand up and tell the supervising adult in the room now — you can still complete the rest of this survey anonymously afterwards. Ticking "yes" here does <b>not</b> by itself let staff reach you.
+        </div>
+      </div>
+
+      <div class="section-head">
+        <span class="badge">Section A</span>
+        <h2>About you</h2>
+        <span class="desc">Light demographics, all optional — used to spot patterns across groups.</span>
+      </div>
+
+      <div class="qgroup">
+        <div class="qtext">Year group</div>
+        <select name="year">
+          <option value="">Select…</option>
+          <option>Y7</option><option>Y8</option><option>Y9</option><option>Y10</option><option>Y11</option><option>Y12</option><option>Y13</option>
+        </select>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">Tutor group code</div>
+        <input type="text" name="tutor_group" placeholder="e.g. 9SM — pre-filled if run in tutor time">
+      </div>
+      <div class="qgroup">
+        <div class="qtext">Which of these best describes you? <span style="font-weight:400; color:var(--muted);">(optional)</span></div>
+        <select name="ethnicity">
+          <option value="">Prefer not to say</option>
+          <option>White British</option>
+          <option>White Other</option>
+          <option>Black African / Caribbean / Black British</option>
+          <option>Asian / Asian British</option>
+          <option>Mixed / Multiple ethnic groups</option>
+          <option>Other ethnic group</option>
+        </select>
+        <div class="qnote">Broad categories matching school census groups.</div>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">Do you identify as LGBTQ+? <span style="font-weight:400; color:var(--muted);">(optional)</span></div>
+        <div class="opts" data-q="lgbtq">
+          <label class="opt"><input type="radio" name="lgbtq" value="Yes"> Yes</label>
+          <label class="opt"><input type="radio" name="lgbtq" value="No"> No</label>
+          <label class="opt"><input type="radio" name="lgbtq" value="Prefer not to say"> Prefer not to say</label>
+        </div>
+        <div class="qnote">KS4/5 only — omitted from the Y7–8 version.</div>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">Do you have a disability or additional need the school supports you with? <span style="font-weight:400; color:var(--muted);">(optional)</span></div>
+        <div class="opts" data-q="sen">
+          <label class="opt"><input type="radio" name="sen" value="Yes"> Yes</label>
+          <label class="opt"><input type="radio" name="sen" value="No"> No</label>
+          <label class="opt"><input type="radio" name="sen" value="Prefer not to say"> Prefer not to say</label>
+        </div>
+        <div class="qnote">Included only if scope is widened beyond race/sexuality.</div>
+      </div>
+
+      <div class="section-head">
+        <span class="badge">Section B</span>
+        <h2>Belonging &amp; safety</h2>
+        <span class="desc">General climate measure, independent of specific incidents.</span>
+      </div>
+
+      <div id="section-b"></div>
+
+      <div class="section-head">
+        <span class="badge">Section C</span>
+        <h2>Awareness</h2>
+        <span class="desc">Checks pupils know the systems already built, before asking about incidents.</span>
+      </div>
+
+      <div id="section-c"></div>
+
+      <div class="section-head">
+        <span class="badge">Section D</span>
+        <h2>Experience — witnessed or personal</h2>
+        <span class="desc">The core prevalence measure. Behaviourally specific, not self-labelled.</span>
+      </div>
+
+      <div class="repeat-stem">In this school year, has anyone…</div>
+      <div id="section-d"></div>
+
+      <div class="qgroup">
+        <div class="qtext">Where did most of this happen? <span style="font-weight:400; color:var(--muted);">(only shown if any "once" or more selected above)</span></div>
+        <div class="opts" data-q="location">
+          <label class="opt"><input type="checkbox" name="location" value="Classroom"> Classroom</label>
+          <label class="opt"><input type="checkbox" name="location" value="Corridors & social spaces"> Corridors &amp; social spaces</label>
+          <label class="opt"><input type="checkbox" name="location" value="Online"> Online</label>
+          <label class="opt"><input type="checkbox" name="location" value="On the way to/from school"> On the way to/from school</label>
+          <label class="opt"><input type="checkbox" name="location" value="Other"> Other</label>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <span class="badge">Section E</span>
+        <h2>Reporting &amp; trust</h2>
+        <span class="desc">Measures the gap between incidents and reports, and confidence in the system.</span>
+      </div>
+
+      <div class="qgroup">
+        <div class="qtext">If something like this happened to you, would you report it?</div>
+        <div class="opts" data-q="would_report">
+          <label class="opt"><input type="radio" name="would_report" value="Yes, definitely"> Yes, definitely</label>
+          <label class="opt"><input type="radio" name="would_report" value="Probably"> Probably</label>
+          <label class="opt"><input type="radio" name="would_report" value="Probably not"> Probably not</label>
+          <label class="opt"><input type="radio" name="would_report" value="No"> No</label>
+        </div>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">If you experienced or witnessed something like this, did you report it to a member of staff? <span style="font-weight:400; color:var(--muted);">(only shown if Section D was answered "once" or more)</span></div>
+        <div class="opts" data-q="did_report">
+          <label class="opt"><input type="radio" name="did_report" value="Yes"> Yes</label>
+          <label class="opt"><input type="radio" name="did_report" value="No"> No</label>
+        </div>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">If you answered no above, what stopped you? <span style="font-weight:400; color:var(--muted);">(select all that apply — the single most actionable question in the survey)</span></div>
+        <div class="opts" data-q="barriers">
+          <label class="opt"><input type="checkbox" name="barriers" value="Didn't think it was serious enough"> Didn't think it was serious enough</label>
+          <label class="opt"><input type="checkbox" name="barriers" value="Didn't think anything would happen"> Didn't think anything would happen</label>
+          <label class="opt"><input type="checkbox" name="barriers" value="Worried about being outed or judged"> Worried about being outed or judged</label>
+          <label class="opt"><input type="checkbox" name="barriers" value="Didn't know who to tell"> Didn't know who to tell</label>
+          <label class="opt"><input type="checkbox" name="barriers" value="Afraid of making it worse"> Afraid of making it worse</label>
+          <label class="opt"><input type="checkbox" name="barriers" value="Other"> Other</label>
+        </div>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">If you did report it, what happened afterwards?</div>
+        <textarea name="what_happened" placeholder="Open text — cross-checked against the staff protocol's standards (logged, followed up within 48h, closed the loop)."></textarea>
+      </div>
+
+      <div id="section-e-scales"></div>
+
+      <div class="section-head">
+        <span class="badge">Section F</span>
+        <h2>Open text</h2>
+        <span class="desc">Free response — shortened for the Y7–8 version.</span>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">What is one thing that would make you feel safer or more able to report at this school?</div>
+        <textarea name="one_thing"></textarea>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">Is there anything else you want the school to know?</div>
+        <textarea name="anything_else"></textarea>
+      </div>
+
+      <div class="section-head optional">
+        <span class="badge">Section G</span>
+        <h2>Optional contact</h2>
+        <span class="desc">Shown only after every substantive question, entirely optional.</span>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">Would you like a trusted adult to follow up with you about anything you've said in this survey?</div>
+        <div class="opts" data-q="wants_contact">
+          <label class="opt"><input type="radio" name="wants_contact" value="Yes"> Yes</label>
+          <label class="opt"><input type="radio" name="wants_contact" value="No"> No</label>
+        </div>
+      </div>
+      <div class="qgroup">
+        <div class="qtext">If yes: your name and how we can reach you <span style="font-weight:400; color:var(--muted);">(form tutor, email, etc.)</span></div>
+        <input type="text" name="contact_details" placeholder="Only field in the entire survey that can identify you — kept separate from the coded response data.">
+      </div>
+
+      <div class="submit-row">
+        <button type="button" class="btn" id="reviewBtn">Review my answers</button>
+        <button type="button" class="btn secondary" id="printBtn">Print blank copy</button>
+        <span class="submit-note">This page is a live design preview, not a connected data-collection form — reviewing builds a plain-text summary of what you've entered so it can be checked against the question bank. Deploy the real version as a Google Form / MS Form per the design notes, with this as the exact spec.</span>
+      </div>
+
+      <div id="summary-box">
+        <h3>Your answers (preview only — nothing is submitted or stored)</h3>
+        <pre id="summary-text"></pre>
+        <button type="button" class="btn copy-btn" id="copyBtn">Copy as text</button>
+      </div>
+
+    </form>
+
+    <div class="footer">
+      <div class="footer-grid">
+        <div>
+          <div class="line1">Report prevalence and trust separately. Never blended.</div>
+          <div class="line2">Baseline once per year · pulse survey termly · aggregate results shared back within a half-term</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ---- Build the Likert-style repeating sections from data, so wording stays exactly aligned to the question bank ----
+  const scale5 = ["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"];
+  const scaleAware = ["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"];
+  const scaleExperience = ["Never","Once","A few times","Often","I saw it happen to someone else"];
+
+  function buildScaleGroup(container, name, text, note, options){
+    const div = document.createElement('div');
+    div.className = 'qgroup';
+    const opts = options.map((o,i) => `<label class="opt"><input type="radio" name="${name}" value="${o}"> ${o}</label>`).join('');
+    div.innerHTML = `
+      <div class="qtext">${text}</div>
+      <div class="opts scale-row" data-q="${name}">${opts}</div>
+      ${note ? `<div class="qnote">${note}</div>` : ''}
+    `;
+    container.appendChild(div);
+  }
+
+  const sectionB = [
+    ["belong", "I feel like I belong at this school.", "Simplified to a 4-point scale (no neutral) for KS3, to reduce fence-sitting."],
+    ["safe_general", "I feel physically and emotionally safe at school.", ""],
+    ["safe_race", "I feel safe specifically because of my race or ethnicity.", "+ N/A option"],
+    ["safe_orientation", "I feel safe specifically because of my actual or perceived sexual orientation.", "+ N/A option"],
+    ["trusted_adults", "There are adults at this school I would go to if something happened.", ""],
+    ["reflected", "I see myself and people like me reflected positively in lessons and school life.", "KS3 wording: \"My lessons include people who look like me or come from a background like mine.\""],
+  ];
+  const secB = document.getElementById('section-b');
+  sectionB.forEach(([name, text, note]) => buildScaleGroup(secB, name, text, note, scale5));
+
+  const sectionC = [
+    ["know_racist", "I know what to do if I experience or witness racist behaviour.", ""],
+    ["know_homophobic", "I know what to do if I experience or witness homophobic, biphobic or transphobic behaviour.", ""],
+    ["understand_impact", "I understand what the school means by \"impact matters more than intent.\"", "Ties directly to the existing poster — checks the message is landing."],
+  ];
+  const secC = document.getElementById('section-c');
+  sectionC.forEach(([name, text, note]) => buildScaleGroup(secC, name, text, note, scale5));
+  (function(){
+    const div = document.createElement('div');
+    div.className = 'qgroup';
+    div.innerHTML = `
+      <div class="qtext">I have seen posters or information at school about reporting racism or homophobia.</div>
+      <div class="opts" data-q="seen_posters">
+        <label class="opt"><input type="radio" name="seen_posters" value="Yes"> Yes</label>
+        <label class="opt"><input type="radio" name="seen_posters" value="No"> No</label>
+        <label class="opt"><input type="radio" name="seen_posters" value="Not sure"> Not sure</label>
+      </div>`;
+    secC.appendChild(div);
+  })();
+
+  const sectionD = [
+    ["exp_racist_joke", "…made a racist joke, comment or name-call towards you or someone you were with?", "Repeated stem — reduces fatigue, improves accuracy."],
+    ["exp_mimicked", "…mimicked or mocked an accent, made assumptions based on race or ethnicity, or commented negatively on hair, skin, food or dress linked to ethnicity or culture?", ""],
+    ["exp_excluded_race", "…excluded you or someone else from a friendship group, team or activity because of race or ethnicity?", ""],
+    ["exp_gay_insult", "…used \"gay\" or similar words as an insult or to mean something is bad/weird (e.g. \"that's so gay\")?", "Very common, often dismissed as banter — deliberately asked in behavioural terms."],
+    ["exp_slur", "…used homophobic, biphobic or transphobic name-calling or slurs towards you or someone you were with?", ""],
+    ["exp_excluded_orientation", "…excluded, mocked, or spread rumours about someone because of their actual or perceived sexual orientation or gender identity?", ""],
+    ["exp_online", "…sent or shared something online (message, post, meme) that was racist, homophobic, biphobic or transphobic?", ""],
+  ];
+  const secD = document.getElementById('section-d');
+  sectionD.forEach(([name, text, note]) => buildScaleGroup(secD, name, text, note, scaleExperience));
+
+  const sectionEScales = [
+    ["trust_racism", "I believe staff take reports of racism seriously.", ""],
+    ["trust_homophobia", "I believe staff take reports of homophobia/biphobia/transphobia seriously.", ""],
+    ["trust_change", "I believe something would actually change if I reported an incident.", ""],
+  ];
+  const secE = document.getElementById('section-e-scales');
+  sectionEScales.forEach(([name, text, note]) => buildScaleGroup(secE, name, text, note, scale5));
+
+  // ---- Section 0 safeguarding redirect ----
+  document.querySelectorAll('input[name="q0"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const alertBox = document.getElementById('q0-alert');
+      alertBox.classList.toggle('show', r.value === 'Yes' && r.checked);
+    });
+  });
+
+  // ---- Visual "checked" state on option chips ----
+  document.body.addEventListener('change', (e) => {
+    if(e.target.matches('input[type="radio"], input[type="checkbox"]')){
+      const group = e.target.closest('.opts');
+      if(group){
+        group.querySelectorAll('.opt').forEach(o => o.classList.remove('has-checked'));
+        group.querySelectorAll('input:checked').forEach(i => i.closest('.opt').classList.add('has-checked'));
+      }
+    }
+  });
+
+  // ---- Review answers: build a readable plain-text summary (client-side only, nothing is sent anywhere) ----
+  document.getElementById('reviewBtn').addEventListener('click', () => {
+    const form = document.getElementById('survey-form');
+    const data = new FormData(form);
+    const lines = [];
+    const seen = new Set();
+    for (const [key] of data.entries()) {
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const values = data.getAll(key);
+      if (values.filter(v => v.trim() !== '').length === 0) continue;
+      lines.push(`${key}: ${values.join(', ')}`);
+    }
+    const box = document.getElementById('summary-box');
+    document.getElementById('summary-text').textContent = lines.length ? lines.join('\n') : '(No answers entered yet.)';
+    box.classList.add('show');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    const text = document.getElementById('summary-text').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      const original = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+</script>
+
+</body>
+</html>

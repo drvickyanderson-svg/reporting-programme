@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Silence Protects No One — Reporting Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #141B33;
+    --navy-deep: #0D1226;
+    --gold: #F5B942;
+    --coral: #EF476F;
+    --cream: #F7F3E9;
+    --muted: #8891B0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:#3a3f4d; font-family:'Inter',sans-serif;}
+  .stage{ display:flex; justify-content:center; padding:32px 16px; }
+  .poster{
+    width: 900px;
+    min-height: 1273px;
+    background: var(--navy);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    display:flex;
+    flex-direction:column;
+  }
+  .poster::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 34px);
+    pointer-events:none;
+  }
+  .band{
+    background: var(--navy-deep);
+    padding: 22px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom: 3px solid var(--coral);
+    position:relative; z-index:2;
+  }
+  .band .tag{
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--coral);
+    text-transform:uppercase;
+  }
+  .band .tag2{
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+  .hero{
+    padding: 56px 48px 20px;
+    position:relative; z-index:2;
+  }
+  .eyewrap{
+    display:flex; justify-content:center; margin-bottom: 18px;
+  }
+  .headline{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size: 60px;
+    line-height: 0.98;
+    letter-spacing: 0.5px;
+    text-align:center;
+    text-transform:uppercase;
+    color: var(--cream);
+  }
+  .headline .hi{ color: var(--coral); }
+  .subhead{
+    max-width: 620px;
+    margin: 22px auto 0;
+    text-align:center;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .witness-callout{
+    margin: 34px 48px 0;
+    background: rgba(245,185,66,0.1);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    padding: 22px 26px;
+    position: relative; z-index:2;
+  }
+  .witness-callout .stamp{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .witness-callout p{
+    font-size: 20px;
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .witness-callout p span{ color: var(--coral); }
+
+  .log{
+    margin: 40px 48px 0;
+    position: relative; z-index:2;
+    flex: 1;
+  }
+  .log-title{
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral);
+    border-bottom: 1px solid rgba(247,243,233,0.2);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .entry{
+    display:flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px dashed rgba(247,243,233,0.15);
+  }
+  .entry:last-child{ border-bottom:none; }
+  .entry .num{
+    font-family:'Anton', sans-serif;
+    font-size: 34px;
+    color: var(--gold);
+    min-width: 56px;
+  }
+  .entry .body h3{
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .entry .body p{
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .footer{
+    margin-top: auto;
+    background: var(--navy-deep);
+    padding: 26px 48px 30px;
+    position: relative; z-index:2;
+    border-top: 3px solid var(--coral);
+  }
+  .footer-grid{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .footer .line1{
+    font-family:'Anton', sans-serif;
+    font-size: 26px;
+    text-transform: uppercase;
+    color: var(--cream);
+    letter-spacing: 0.5px;
+  }
+  .footer .line2{
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--coral);
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+  .footer .fillbox{
+    border: 2px dashed var(--muted);
+    border-radius: 4px;
+    padding: 14px 18px;
+    min-width: 260px;
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .footer .fillbox .k{ color: var(--coral); }
+
+  @media print{
+    html,body{ background: white; }
+    .stage{ padding:0; }
+    .poster{ box-shadow:none; width:297mm; min-height:420mm; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="poster">
+
+    <div class="band">
+      <div class="tag">Incident Awareness — School Community</div>
+      <div class="tag2">Confidential · No student is alone in this</div>
+    </div>
+
+    <div class="hero">
+      <div class="eyewrap">
+        <svg width="120" height="70" viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 35C2 35 24 6 60 6C96 6 118 35 118 35C118 35 96 64 60 64C24 64 2 35 2 35Z" stroke="#EF476F" stroke-width="4"/>
+          <circle cx="60" cy="35" r="16" fill="#F5B942"/>
+          <circle cx="60" cy="35" r="7" fill="#0D1226"/>
+          <circle cx="64" cy="30" r="3" fill="#F7F3E9"/>
+        </svg>
+      </div>
+      <h1 class="headline">Silence<br>protects <span class="hi">no one.</span></h1>
+      <p class="subhead">A homophobic "joke," a slur brushed off, a friend going quiet about who they are — none of it is nothing. What you do next matters.</p>
+    </div>
+
+    <div class="witness-callout">
+      <div class="stamp">Being a witness, not a bystander</div>
+      <p>You don't have to be the <span>target</span> to report. Speaking up for a friend who's scared, unsure, or not out yet isn't snitching — <span>it's what a good witness does.</span></p>
+    </div>
+
+    <div class="log">
+      <div class="log-title">Three ways to report — pick whichever feels possible</div>
+      <div class="entry">
+        <div class="num">01</div>
+        <div class="body">
+          <h3>Tell a trusted adult, directly</h3>
+          <p>A teacher, form tutor, counsellor, or any staff member you trust. You can ask them to keep your name out of it.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="num">02</div>
+        <div class="body">
+          <h3>Use the school's reporting line</h3>
+          <p>Anonymous reports are taken just as seriously. You don't need proof — a pattern you've noticed is enough to raise.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="num">03</div>
+        <div class="body">
+          <h3>Report on behalf of a friend</h3>
+          <p>If a friend has told you what happened but is too afraid to come forward — including fear of being outed — you can bring it to staff for them, on your terms.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-grid">
+        <div>
+          <div class="line1">See it. Say it. Stand by them.</div>
+          <div class="line2">Every report is taken seriously — every time, no exceptions.</div>
+        </div>
+        <div class="fillbox">
+          <div><span class="k">REPORT TO:</span> ______________________</div>
+          <div><span class="k">ROOM / EXT:</span> ______________________</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

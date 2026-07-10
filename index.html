@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See It. Say It. Stand By Them. — Reporting Programme Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #141B33;
+    --navy-deep: #0D1226;
+    --gold: #F5B942;
+    --coral: #EF476F;
+    --cream: #F7F3E9;
+    --muted: #8891B0;
+    --paper: #FDFBF6;
+    --ink: #1B2138;
+    --line: #DDD8C8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--navy);
+    color: var(--cream);
+    font-family:'Inter', sans-serif;
+  }
+  a{ color: inherit; }
+
+  /* faint scan-line texture, same language as the printed pieces */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 34px);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- top band ---------- */
+  .band{
+    background: var(--navy-deep);
+    padding: 20px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom: 3px solid var(--coral);
+    position: sticky; top:0; z-index:20;
+  }
+  .band .tag{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--coral);
+    text-transform:uppercase;
+  }
+  .band .tag2{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 84px 48px 40px;
+    position: relative; z-index:1;
+  }
+  .eyewrap{ display:flex; justify-content:center; margin-bottom: 22px; }
+  .kicker{
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .headline{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 0.98;
+    letter-spacing: 0.3px;
+    text-align:center;
+    text-transform:uppercase;
+  }
+  .headline .hi{ color: var(--coral); }
+  .headline .hi2{ color: var(--gold); }
+  .subhead{
+    max-width: 640px;
+    margin: 26px auto 0;
+    text-align:center;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .principle-row{
+    display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+    margin-top: 34px;
+  }
+  .chip{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border: 1.5px solid rgba(247,243,233,0.25);
+    border-radius: 999px;
+    padding: 8px 16px;
+    color: var(--cream);
+  }
+  .chip b{ color: var(--gold); }
+
+  /* ---------- section headers ---------- */
+  .section{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 46px 48px 10px;
+    position: relative; z-index:1;
+  }
+  .section-head{
+    display:flex; align-items:baseline; gap:16px;
+    border-bottom: 1px solid rgba(247,243,233,0.15);
+    padding-bottom: 16px;
+    margin-bottom: 30px;
+  }
+  .section-head .n{
+    font-family:'Anton', sans-serif;
+    font-size: 40px;
+    color: var(--muted);
+    opacity:0.5;
+  }
+  .section-head h2{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .section-head p{
+    margin-left:auto;
+    max-width: 360px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height:1.5;
+    text-align:right;
+  }
+  .section.pupil .section-head h2{ color: var(--coral); }
+  .section.staff .section-head h2{ color: var(--gold); }
+
+  /* ---------- card grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 26px;
+    padding-bottom: 12px;
+  }
+  .card{
+    background: var(--navy-deep);
+    border: 1.5px solid rgba(247,243,233,0.1);
+    border-radius: 6px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover{ transform: translateY(-4px); border-color: rgba(247,243,233,0.3); }
+
+  .preview{
+    position:relative;
+    width:100%;
+    aspect-ratio: 900 / 1273;
+    background: #3a3f4d;
+    overflow:hidden;
+    border-bottom: 1px solid rgba(247,243,233,0.1);
+  }
+  .preview iframe{
+    position:absolute; top:0; left:0;
+    width:900px; height:1273px;
+    border:0;
+    transform-origin: top left;
+    transform: scale(var(--pv-scale, 0.333));
+    pointer-events:none;
+  }
+  .preview .doc-type{
+    position:absolute; top:10px; left:10px;
+    font-family:'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: rgba(13,18,38,0.85);
+    padding: 4px 9px;
+    border-radius: 3px;
+    z-index: 2;
+  }
+  .card.pupil .doc-type{ color: var(--coral); border:1px solid var(--coral); }
+  .card.staff .doc-type{ color: var(--gold); border:1px solid var(--gold); }
+  .card.survey .doc-type{ color: var(--gold); border:1px solid var(--gold); }
+  .card.survey .btn{ background: var(--gold); color: var(--navy-deep); }
+  .section.survey .section-head h2{ color: var(--gold); }
+
+  .card-body{
+    padding: 20px 22px 22px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+  }
+  .card-body h3{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    line-height:1.15;
+    margin-bottom: 10px;
+  }
+  .card-body p{
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    flex:1;
+  }
+  .card-foot{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(247,243,233,0.15);
+  }
+  .card-foot .fmt{
+    font-family:'Space Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-decoration:none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-weight:700;
+  }
+  .card.pupil .btn{ background: var(--coral); color: var(--cream); }
+  .card.staff .btn{ background: var(--gold); color: var(--navy-deep); }
+  .btn:hover{ filter: brightness(1.08); }
+
+  /* ---------- screens section ---------- */
+  .section.screens .section-head h2{ color: var(--cream); }
+  .screens-strip{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    padding-bottom: 8px;
+  }
+  .screen-frame{
+    background: var(--navy-deep);
+    border: 1.5px solid rgba(247,243,233,0.1);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .screen-frame img{
+    display:block;
+    width:100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid rgba(247,243,233,0.12);
+  }
+  .screen-frame figcaption{
+    margin-top: 10px;
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align:center;
+  }
+  .companion-strip.screens-note{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    background: rgba(239,71,111,0.08);
+    border-color: var(--coral);
+  }
+  .btn.download{
+    background: var(--coral);
+    color: var(--cream);
+    white-space:nowrap;
+  }
+
+  /* ---------- companion note ---------- */
+  .companion{
+    max-width: 1180px;
+    margin: 8px auto 0;
+    padding: 0 48px;
+  }
+  .companion-strip{
+    background: rgba(245,185,66,0.08);
+    border: 1.5px solid var(--gold);
+    border-radius: 4px;
+    padding: 16px 20px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--cream);
+  }
+  .companion-strip b{ color: var(--gold); }
+
+  /* ---------- footer ---------- */
+  .footer{
+    margin-top: 70px;
+    background: var(--navy-deep);
+    padding: 30px 48px 34px;
+    border-top: 3px solid var(--coral);
+    position: relative; z-index:1;
+  }
+  .footer-inner{
+    max-width: 1180px;
+    margin:0 auto;
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;
+  }
+  .footer .line1{
+    font-family:'Anton', sans-serif;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .footer .line2{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+  .footer .printnote{
+    font-family:'Space Mono', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    max-width: 320px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px){
+    .band{ padding: 16px 22px; flex-direction:column; align-items:flex-start; gap:4px; }
+    .hero{ padding: 56px 22px 30px; }
+    .section{ padding: 36px 22px 10px; }
+    .section-head{ flex-wrap:wrap; }
+    .section-head p{ text-align:left; margin-left:0; }
+    .footer{ padding: 26px 22px 30px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="band">
+    <div class="tag">Incident Awareness — School Community</div>
+    <div class="tag2">Programme index · documents · screens · pupil survey</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyewrap">
+      <svg width="120" height="70" viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 35C2 35 24 6 60 6C96 6 118 35 118 35C118 35 96 64 60 64C24 64 2 35 2 35Z" stroke="#EF476F" stroke-width="4"/>
+        <circle cx="60" cy="35" r="16" fill="#F5B942"/>
+        <circle cx="60" cy="35" r="7" fill="#0D1226"/>
+        <circle cx="64" cy="30" r="3" fill="#F7F3E9"/>
+      </svg>
+    </div>
+    <div class="kicker">Racism &amp; Homophobia Reporting Programme</div>
+    <h1 class="headline">See it. Say it.<br>Stand by <span class="hi">them.</span></h1>
+    <p class="subhead">Everything the school uses to raise this with pupils and to hold staff to one consistent response — collected in one place, ready to open or print at A3.</p>
+    <div class="principle-row">
+      <div class="chip">Standard: <b>Impact, not intent</b></div>
+      <div class="chip">Starting point: <b>believe, then log</b></div>
+      <div class="chip">Reporting: <b>for yourself or a friend</b></div>
+    </div>
+  </div>
+
+  <div class="section pupil">
+    <div class="section-head">
+      <span class="n">01</span>
+      <h2>For pupils — corridor &amp; tutor room posters</h2>
+      <p>Displayed from week 1 of term. Each one names a way in: your own experience, a friend's, or something that hurt regardless of how it was meant.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card pupil">
+        <div class="preview" style="--pv-scale:0.333;">
+          <span class="doc-type">Poster · A3</span>
+          <iframe src="anti-racism-poster.html" title="Racism isn't someone else's problem poster preview" tabindex="-1"></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Racism isn't someone else's problem.</h3>
+          <p>Opens the case for witnesses, not just targets, then gives three concrete ways to report — direct, anonymous, or on a friend's behalf.</p>
+          <div class="card-foot">
+            <span class="fmt">297×420mm print</span>
+            <a class="btn" href="anti-racism-poster.html" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pupil">
+        <div class="preview" style="--pv-scale:0.333;">
+          <span class="doc-type">Poster · A3</span>
+          <iframe src="anti-homophobia-poster.html" title="Silence protects no one poster preview" tabindex="-1"></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Silence protects no one.</h3>
+          <p>Addresses homophobia and a friend going quiet about who they are, with an explicit note that reporting on someone's behalf doesn't require outing them.</p>
+          <div class="card-foot">
+            <span class="fmt">297×420mm print</span>
+            <a class="btn" href="anti-homophobia-poster.html" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pupil">
+        <div class="preview" style="--pv-scale:0.333;">
+          <span class="doc-type">Poster · A3</span>
+          <iframe src="impact-not-intent-poster.html" title="It doesn't have to be meant to hurt poster preview" tabindex="-1"></iframe>
+        </div>
+        <div class="card-body">
+          <h3>It doesn't have to be "meant" to hurt.</h3>
+          <p>Establishes the impact-not-intent standard directly with pupils — you don't need to prove someone meant it, only that it affected you.</p>
+          <div class="card-foot">
+            <span class="fmt">297×420mm print</span>
+            <a class="btn" href="impact-not-intent-poster.html" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section staff">
+    <div class="section-head">
+      <span class="n">02</span>
+      <h2>For staff — response protocol &amp; addendum</h2>
+      <p>Pinned in the staffroom and tutor bases. Sets one response standard regardless of which member of staff receives the report.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card staff">
+        <div class="preview" style="--pv-scale:0.333; background:#FDFBF6;">
+          <span class="doc-type">Reference · A3</span>
+          <iframe src="staff-response-protocol.html" title="Incident response protocol preview" tabindex="-1"></iframe>
+        </div>
+        <div class="card-body">
+          <h3>What you do next is the policy.</h3>
+          <p>The minute-by-minute, day-by-day, term-by-term protocol: how to respond in the first five minutes, log and escalate within 48 hours, and keep the system trustworthy over time.</p>
+          <div class="card-foot">
+            <span class="fmt">297×420mm print</span>
+            <a class="btn" href="staff-response-protocol.html" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card staff">
+        <div class="preview" style="--pv-scale:0.333; background:#FDFBF6;">
+          <span class="doc-type">Reference · A3</span>
+          <iframe src="addendum-reclaimed-language.html" title="Racialised language addendum preview" tabindex="-1"></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Racialised language between pupils.</h3>
+          <p>A dedicated addendum for one recurring, contested situation: casual or in-group use of a racial slur. One rule, three response tiers, no staff member deciding who's "allowed" based on identity.</p>
+          <div class="card-foot">
+            <span class="fmt">297×420mm print</span>
+            <a class="btn" href="addendum-reclaimed-language.html" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="companion">
+      <div class="companion-strip">
+        <b>Governor / legal sign-off outstanding:</b> the reclaimed-language addendum is explicitly a starting point, not finished policy — it needs sign-off before it's operational, separate from general SLT adoption of the protocol.
+      </div>
+    </div>
+  </div>
+
+  <div class="section screens">
+    <div class="section-head">
+      <span class="n">03</span>
+      <h2>Corridor screens — digital signage loop</h2>
+      <p>The same three poster headlines and the launch line, cut down to one screen each for the TV loop outside reception and in shared spaces.</p>
+    </div>
+
+    <div class="screens-strip">
+      <figure class="screen-frame">
+        <img src="assets/screens/screen-1.jpg" alt="Screen: See it. Say it. Stand by them. Every report is taken seriously, every time." loading="lazy">
+        <figcaption>01 · Launch</figcaption>
+      </figure>
+      <figure class="screen-frame">
+        <img src="assets/screens/screen-2.jpg" alt="Screen: Silence protects no one. Tell any member of staff, or use the reporting line." loading="lazy">
+        <figcaption>02 · Homophobia</figcaption>
+      </figure>
+      <figure class="screen-frame">
+        <img src="assets/screens/screen-3.jpg" alt="Screen: Racism isn't someone else's problem. Tell any member of staff, or use the reporting line." loading="lazy">
+        <figcaption>03 · Racism</figcaption>
+      </figure>
+      <figure class="screen-frame">
+        <img src="assets/screens/screen-4.jpg" alt="Screen: It doesn't have to be meant to hurt. You don't have to prove someone meant it. Tell someone." loading="lazy">
+        <figcaption>04 · Impact not intent</figcaption>
+      </figure>
+    </div>
+
+    <div class="companion">
+      <div class="companion-strip screens-note">
+        <span>4 slides · 16:9 · set to auto-advance on the corridor TV loop.</span>
+        <a class="btn download" href="incident-reporting-screens.pptx" download>Download .pptx ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section survey">
+    <div class="section-head">
+      <span class="n">04</span>
+      <h2>Pupil voice survey</h2>
+      <p>The whole-school question bank behind the termly pattern review — full Section 0 → G structure, with the safeguarding redirect built in as real, working logic.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card survey">
+        <div class="preview" style="--pv-scale:0.333; background:#FDFBF6;">
+          <span class="doc-type">Live preview</span>
+          <iframe src="pupil-survey.html" title="Pupil survey live preview" tabindex="-1"></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Racism, homophobia &amp; discrimination — full question bank</h3>
+          <p>Measures prevalence (Section D), reporting behaviour and trust (Section E), and belonging (Section B) as separate figures, never blended. Anonymous by default, coded by tutor group, with an optional identified-contact section at the very end.</p>
+          <div class="card-foot">
+            <span class="fmt">Interactive · not connected to live data</span>
+            <a class="btn" href="pupil-survey.html" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="companion">
+      <div class="companion-strip screens-note">
+        <span>Original design doc, with methodology, framing script, and analysis guidance in full.</span>
+        <a class="btn download" href="Pupil_Survey_Racism_Discrimination_Design.docx" download>Download .docx ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="line1">Five documents. Four screens. One standard.</div>
+        <div class="line2">Posters &amp; screens live from week 1 · Protocol &amp; addendum pinned in staffrooms</div>
+      </div>
+      <div class="printnote">Each document is sized for A3 (297×420mm) — open the file and print directly, or scale down for A4 handouts.</div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Addendum — Racialised Language Between Pupils</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #141B33;
+    --navy-deep: #0D1226;
+    --gold: #F5B942;
+    --coral: #EF476F;
+    --cream: #F7F3E9;
+    --muted: #8891B0;
+    --paper: #FDFBF6;
+    --ink: #1B2138;
+    --line: #DDD8C8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:#3a3f4d; font-family:'Inter',sans-serif;}
+  .stage{ display:flex; justify-content:center; padding:32px 16px; }
+  .sheet{
+    width: 900px;
+    min-height: 1273px;
+    background: var(--paper);
+    color: var(--ink);
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    display:flex;
+    flex-direction:column;
+  }
+
+  .band{
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 22px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom: 3px solid var(--gold);
+  }
+  .band .tag{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform:uppercase;
+  }
+  .band .tag2{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .hero{
+    padding: 34px 48px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size: 32px;
+    line-height: 1.08;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .hero h1 .hi{ color: var(--coral); }
+  .hero p{
+    margin-top: 12px;
+    max-width: 720px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #4A506B;
+    font-weight: 500;
+  }
+  .hero .principle{
+    margin-top: 16px;
+    display:inline-block;
+    font-family:'Space Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+    background: rgba(20,27,51,0.06);
+    border-left: 3px solid var(--navy);
+    padding: 8px 14px;
+    color: var(--navy);
+    max-width: 780px;
+  }
+
+  .flag{
+    margin: 22px 48px 0;
+    background: rgba(239,71,111,0.08);
+    border: 1.5px solid var(--coral);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--navy);
+  }
+  .flag b{ color: var(--coral); }
+
+  .body-content{
+    padding: 26px 48px 10px;
+    flex: 1;
+  }
+
+  .rule-block{
+    margin-bottom: 24px;
+  }
+  .rule-head{
+    display:flex; align-items:baseline; gap: 12px;
+    margin-bottom: 10px;
+  }
+  .rule-head .badge{
+    font-family:'Anton', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--paper);
+    background: var(--navy);
+    padding: 5px 12px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .rule-block.hostile .rule-head .badge{ background: var(--coral); }
+  .rule-block.impact .rule-head .badge{ background: var(--navy); }
+  .rule-block.casual .rule-head .badge{ background: var(--gold); color: var(--navy-deep); }
+  .rule-head .rule-title{
+    font-family:'Anton', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--navy);
+  }
+
+  .steps{ list-style: none; }
+  .steps li{
+    display:flex;
+    gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .steps li:last-child{ border-bottom: none; }
+  .steps li .n{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    color: var(--navy);
+    min-width: 18px;
+  }
+  .rule-block.hostile .steps li .n{ color: var(--coral); }
+  .rule-block.impact .steps li .n{ color: var(--navy); }
+  .rule-block.casual .steps li .n{ color: var(--gold); }
+  .steps li b{ color: var(--navy); }
+
+  .foundation{
+    background: rgba(20,27,51,0.04);
+    border: 1.5px solid var(--navy);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--navy);
+  }
+  .foundation b{ color: var(--navy-deep); }
+
+  .split{
+    display:flex; gap: 22px;
+    margin: 4px 48px 0;
+  }
+  .card{
+    flex:1;
+    border-radius: 4px;
+    padding: 16px 18px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .card.avoid{
+    background: rgba(239,71,111,0.07);
+    border: 1.5px solid var(--coral);
+  }
+  .card.do{
+    background: rgba(20,27,51,0.05);
+    border: 1.5px solid var(--navy);
+  }
+  .card .card-title{
+    font-family:'Space Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card.avoid .card-title{ color: var(--coral); }
+  .card.do .card-title{ color: var(--navy); }
+  .card ul{ padding-left: 16px; }
+  .card li{ margin-bottom: 5px; }
+
+  .note-strip{
+    margin: 22px 48px 0;
+    background: rgba(245,185,66,0.12);
+    border: 1.5px solid var(--gold);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--navy);
+  }
+  .note-strip b{ color: var(--navy-deep); }
+
+  .footer{
+    margin-top: auto;
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 20px 48px 24px;
+    border-top: 3px solid var(--coral);
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:flex-end; gap: 24px;
+  }
+  .footer .line1{
+    font-family:'Anton', sans-serif;
+    font-size: 19px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .footer .line2{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .footer .fillbox{
+    border: 2px dashed var(--muted);
+    border-radius: 4px;
+    padding: 10px 16px;
+    min-width: 240px;
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer .fillbox .k{ color: var(--gold); }
+
+  @media print{
+    html,body{ background: white; }
+    .stage{ padding:0; }
+    .sheet{ box-shadow:none; width:297mm; min-height:420mm; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sheet">
+
+    <div class="band">
+      <div class="tag">Addendum — Staff Reference</div>
+      <div class="tag2">Pairs with the Incident Response Protocol · Pin alongside it</div>
+    </div>
+
+    <div class="hero">
+      <h1>Racialised language <span class="hi">between pupils</span></h1>
+      <p>Guidance for one specific, recurring situation: a pupil uses a racial slur (most often a form of the "N-word") in a peer-to-peer, non-hostile context — song lyrics, greetings, in-group speech. This addendum tells staff how to respond consistently, without asking any individual member of staff to make an identity judgement in the moment.</p>
+      <div class="principle">This is a genuinely contested area of school policy nationally, with reasonable people landing in different places. This addendum reflects one workable approach — it is a starting point for governor and legal sign-off, not a substitute for it.</div>
+    </div>
+
+    <div class="flag">
+      <b>Read this first:</b> the rule below applies the same standard to every pupil regardless of race. What changes is the response category — driven by <i>intent</i> (was it targeted?) and separately by <i>impact</i> (did it hurt someone who heard it, even unintentionally — including a member of staff). No member of staff should be deciding who is "allowed" to use the word based on identity. And no member of staff should read a room where nobody objects as proof there's "no harm" — normalisation is itself a form of harm, and staff presence is a safeguard against it, not just a witness to it.
+    </div>
+
+    <div class="body-content">
+
+      <div class="foundation">
+        <b>The one rule, applied identically to everyone:</b> this word is not permitted in the school setting. That part never changes and never depends on the speaker. What differs below is the seriousness of the response — driven by whether it was targeted with hostile intent, and separately, whether it caused real hurt to anyone who heard it, pupil or staff, even without hostile intent. Neither test depends on identity. But even where neither applies, staff presence still requires a response — every time a word this loaded goes unremarked by an adult in the room, that silence itself teaches something.
+      </div>
+
+      <div class="rule-block hostile">
+        <div class="rule-head">
+          <span class="badge">Targeted use</span>
+          <span class="rule-title">Directed at a pupil, or used to insult</span>
+        </div>
+        <ul class="steps">
+          <li><span class="n">1</span><div>Treat this <b>exactly as a racist incident</b>, following the standard Incident Response Protocol in full — same speed, same logging, same escalation to the named lead.</div></li>
+          <li><span class="n">2</span><div>This applies <b>regardless of the speaker's own race or background.</b> A pupil being Black does not change whether the word was used as an insult against another pupil.</div></li>
+          <li><span class="n">3</span><div>The test is <b>target and intent</b>, not identity: was it aimed at someone, said to hurt or provoke, or did a pupil experience it as an attack? If yes, it's targeted use.</div></li>
+          <li><span class="n">4</span><div>Believe the pupil who was targeted as your starting point, as with any other racist incident — you're logging a report, not adjudicating guilt.</div></li>
+        </ul>
+      </div>
+
+      <div class="rule-block impact">
+        <div class="rule-head">
+          <span class="badge">Impact raised</span>
+          <span class="rule-title">Not targeted — but harm is indicated by anyone present, pupil or staff</span>
+        </div>
+        <ul class="steps">
+          <li><span class="n">1</span><div>This is <b>not treated as a racist incident against the speaker</b> — there was no hostile intent — but it is <b>not waved away either.</b> Impact on someone who heard it is real even when nothing was aimed at them.</div></li>
+          <li><span class="n">2</span><div>The trigger is not limited to a pupil complaint. <b>A staff member who witnesses casual use and is genuinely affected by it is a valid trigger</b> in its own right — staff presence in the room is itself a safeguard, not just an audience.</div></li>
+          <li><span class="n">3</span><div>Take whoever raised it seriously, on their own terms, without requiring them to justify why it affected them. <b>Check in with them properly</b>, the same as you would for anyone who tells you something upset them.</div></li>
+          <li><span class="n">4</span><div>Speak to the pupil who used the word about <b>impact, not blame</b> — they weren't targeting anyone, so this is a conversation about how the word lands in a shared space, not a disciplinary charge.</div></li>
+          <li><span class="n">5</span><div><b>Log it in a distinct, lower-tier category</b> — separate from targeted racist incidents — so it's visible in your data without inflating your racist-incident figures or treating in-group speech as an attack.</div></li>
+        </ul>
+      </div>
+
+      <div class="rule-block casual">
+        <div class="rule-head">
+          <span class="badge">In earshot of staff</span>
+          <span class="rule-title">No target, no complaint — say something anyway, every time</span>
+        </div>
+        <ul class="steps">
+          <li><span class="n">1</span><div>If a member of staff hears it, say something — a plain, low-key <b>"not here"</b> is enough. This is not disciplinary and does not need to be logged on its own, but it must be consistent and it must happen every time.</div></li>
+          <li><span class="n">2</span><div><b>Silence from staff is not neutral.</b> A room where the word passes without comment, with no adult present objecting, is exactly how normalisation takes hold — and normalisation is itself a harm, separate from whether any individual pupil complains.</div></li>
+          <li><span class="n">3</span><div><b>Do not log a routine "not here" reminder as a racist incident</b> — that would misrepresent low-level, non-hostile peer speech as an attack. But don't let "no target, no complaint" become a reason to say nothing at all.</div></li>
+          <li><span class="n">4</span><div>If it is <b>not overheard by any adult</b>, there's nothing for staff to act on in the moment — but stay open to it being raised afterward, by a pupil or a colleague, which moves it into the tier above.</div></li>
+          <li><span class="n">5</span><div>Apply this the same way regardless of which pupils are involved. The response is decided by what happened and who witnessed it, not by which pupils were speaking.</div></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="split">
+      <div class="card avoid">
+        <div class="card-title">Avoid</div>
+        <ul>
+          <li>Deciding case-by-case, pupil-by-pupil, who is "allowed" to use the word based on their race</li>
+          <li>Escalating casual peer use to a full racist-incident log because the word itself was heard</li>
+          <li>Downgrading a genuinely targeted, hostile use because the pupils involved are the same race</li>
+          <li>Treating pupil silence or apparent acceptance in the room as proof there's no harm</li>
+          <li>Letting individual staff freelance the distinction without a shared, published standard</li>
+        </ul>
+      </div>
+      <div class="card do">
+        <div class="card-title">Hold the line on</div>
+        <ul>
+          <li>One published rule, applied to every pupil the same way, regardless of race</li>
+          <li>Full protocol response, every time, when a pupil is targeted with the word</li>
+          <li>A response — at minimum, a plain "not here" — every time it's heard by staff, even when casual</li>
+          <li>Staff members' own reaction to witnessing normalised use as a valid trigger, not just pupil complaint</li>
+          <li>Reviewing logged data termly for disproportionate escalation, and separately for signs of normalisation</li>
+          <li>Escalating to the named lead when a specific instance feels ambiguous</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-strip">
+      <b>Data check, termly:</b> when reviewing incident logs, check two things — whether the "targeted use" category is disproportionately catching any particular group of pupils for what looks like casual peer speech, and separately, whether "impact raised" or "in earshot of staff" entries are clustering in particular spaces or year groups, which may indicate the word has become normalised there. Either pattern goes back to the named lead rather than being left to continue.
+    </div>
+
+    <div class="footer">
+      <div class="footer-grid">
+        <div>
+          <div class="line1">One rule. One test. Applied the same way, every time.</div>
+          <div class="line2">Escalate ambiguous cases — don't decide alone.</div>
+        </div>
+        <div class="fillbox">
+          <div><span class="k">ESCALATE TO:</span> ______________________</div>
+          <div><span class="k">REVIEWED WITH LEGAL/GOVERNORS:</span> ______________________</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
